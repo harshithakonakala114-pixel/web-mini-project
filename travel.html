@@ -1,0 +1,499 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TravelVista | Explore The World</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #F8F5EF;
+    color: #292D2B;
+}
+
+/* HEADER */
+header {
+    background: #142D2C;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #D7B875;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 30px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #D7B875;
+}
+
+/* HOME SECTION */
+.hero {
+    min-height: 650px;
+    background:
+    linear-gradient(rgba(10,30,29,.4),rgba(10,30,29,.6)),
+    url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1800&q=85');
+
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero small {
+    color: #E7C985;
+    letter-spacing: 5px;
+    font-size: 14px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 7vw, 75px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero p {
+    line-height: 2;
+    margin-bottom: 30px;
+    font-size: 15px;
+}
+
+.btn {
+    display: inline-block;
+    background: #C6A15B;
+    color: #142D2C;
+    padding: 15px 32px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+/* DESTINATIONS SECTION */
+section {
+    padding: 85px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title small {
+    color: #AE8B4E;
+    letter-spacing: 4px;
+    font-weight: 600;
+}
+
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    color: #142D2C;
+    margin-top: 12px;
+}
+
+.section-title p {
+    color: #777;
+    margin-top: 12px;
+}
+
+.destinations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 28px;
+}
+
+.destination-card {
+    background: white;
+    overflow: hidden;
+    border-radius: 9px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+    transition: .4s;
+}
+
+.destination-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,.15);
+}
+
+.destination-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.destination-card:hover img {
+    transform: scale(1.04);
+}
+
+.card-content {
+    padding: 23px;
+}
+
+.card-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: #142D2C;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.8;
+}
+
+.card-content span {
+    display: block;
+    color: #AE8B4E;
+    font-size: 13px;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+/* CONTACT SECTION */
+.contact {
+    background: #EDE7DB;
+    text-align: center;
+}
+
+.contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: #142D2C;
+    margin-bottom: 15px;
+}
+
+.contact p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.contact-form {
+    max-width: 550px;
+    margin: 30px auto;
+    display: grid;
+    gap: 17px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #D5C8B2;
+    background: white;
+    font-family: inherit;
+    border-radius: 5px;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #AE8B4E;
+}
+
+.contact-form textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.contact-form button {
+    font-family: inherit;
+    font-size: 15px;
+}
+
+/* FOOTER */
+footer {
+    background: #142D2C;
+    text-align: center;
+    padding: 30px;
+    color: #D7D7D7;
+    font-size: 13px;
+}
+
+footer strong {
+    color: #D7B875;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        display: flex;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 0;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 550px;
+    }
+
+    .section-title h2,
+    .contact h2 {
+        font-size: 32px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <div class="logo">✦ TravelVista</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+<!-- HOME -->
+<div class="hero" id="home">
+
+    <div class="hero-content">
+
+        <small>DISCOVER • DREAM • EXPLORE</small>
+
+        <h1>Where Every Journey Becomes A Story</h1>
+
+        <p>
+            Discover breathtaking destinations, experience
+            different cultures and create unforgettable memories
+            around the world. Your dream journey starts here.
+        </p>
+
+        <a href="#destinations" class="btn">
+            Explore Destinations →
+        </a>
+
+    </div>
+
+</div>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+
+    <div class="section-title">
+
+        <small>EXPLORE THE WORLD</small>
+
+        <h2>Beautiful Destinations</h2>
+
+        <p>
+            Discover the most beautiful places around the world.
+        </p>
+
+    </div>
+
+    <div class="destinations">
+
+        <!-- ITALY -->
+        <div class="destination-card">
+
+            <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800"
+                 alt="Italy">
+
+            <div class="card-content">
+
+                <h3>Italy</h3>
+
+                <p>
+                    Experience romantic streets, beautiful
+                    architecture and delicious Italian food.
+                </p>
+
+                <span>✦ EUROPE</span>
+
+            </div>
+        </div>
+
+        <!-- SWITZERLAND -->
+        <div class="destination-card">
+
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800"
+                 alt="Switzerland">
+
+            <div class="card-content">
+
+                <h3>Switzerland</h3>
+
+                <p>
+                    Enjoy peaceful mountains, green valleys
+                    and beautiful natural landscapes.
+                </p>
+
+                <span>✦ EUROPE</span>
+
+            </div>
+        </div>
+
+        <!-- DUBAI -->
+        <div class="destination-card">
+
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800"
+                 alt="Dubai">
+
+            <div class="card-content">
+
+                <h3>Dubai</h3>
+
+                <p>
+                    Discover luxury shopping, modern buildings
+                    and exciting desert adventures.
+                </p>
+
+                <span>✦ MIDDLE EAST</span>
+
+            </div>
+        </div>
+
+        <!-- BALI -->
+        <div class="destination-card">
+
+            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800"
+                 alt="Bali">
+
+            <div class="card-content">
+
+                <h3>Bali</h3>
+
+                <p>
+                    Relax among tropical beaches, waterfalls
+                    and peaceful natural beauty.
+                </p>
+
+                <span>✦ ASIA</span>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <h2>Let's Plan Your Next Adventure</h2>
+
+    <p>
+        Your dream destination is just one step away!
+    </p>
+
+    <form class="contact-form" onsubmit="sendMessage(event)">
+
+        <input type="text"
+               placeholder="Enter Your Full Name"
+               required>
+
+        <input type="email"
+               placeholder="Enter Your Email Address"
+               required>
+
+        <input type="text"
+               placeholder="Enter Your Destination"
+               required>
+
+        <textarea placeholder="Tell us about your dream trip"></textarea>
+
+        <button type="submit" class="btn">
+            Send Enquiry ✦
+        </button>
+
+    </form>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="logo">✦ TravelVista</div>
+
+    <p>Explore the world. Collect beautiful memories.</p>
+
+    <br>
+
+    <p>
+        © 2026 <strong>TravelVista</strong>
+        | Travel & Tourism Mini Project
+    </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+function sendMessage(event) {
+
+    event.preventDefault();
+
+    alert("Thank you! Your travel enquiry has been submitted.");
+
+    event.target.reset();
+
+}
+
+</script>
+
+</body>
+</html>
